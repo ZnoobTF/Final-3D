@@ -12,10 +12,10 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+Pretty well done. You got all the criteria for this milestone. I don't know if this is intended or not (I'm doing the 3D project) but your donuts disappear seemingly when they hit another object after being kicked (again if that's how it supposed to work just ignore this). There are the 2 random dots on the UI on the top left, just nitpicking honestly.  But yeah overall well done.
 
 #### Report 2
-TODO.
+Your game meets all the criteria for rubric 1 and it works as intended, so no problems there. There are some improvements I think that could be made. When I go to the very right side to kick the cake, there's no way for me to get out, so you might want to move the platform right above and left the cake a bit lower, or maybe increase the jump height.
 
 ### Milestone 2
 #### Report 1
