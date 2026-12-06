@@ -46,7 +46,13 @@ public class Katamari : MonoBehaviour
             collectable.Collect(transform);
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
-            
+            NPC npc=otherCollider.GetComponent<NPC>();
+
+            if (npc != null)
+            {
+                npc.PickUp();
+            }
+
 
             _equipAudioSource.Play();
         }
@@ -69,7 +75,7 @@ public class Katamari : MonoBehaviour
             int i = Random.Range(0, _katamariCollection.Count);
             Collectable a = _katamariCollection[i];
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
-            Vector3 droppos = _sphereTransform.position + Vector3.up * 15;
+            Vector3 droppos = _sphereTransform.position + Vector3.up * 5;
             // Then, DROP that Collectable.
             a.Drop(droppos);
             // Finally, remove the entry from the _katamariCollection.

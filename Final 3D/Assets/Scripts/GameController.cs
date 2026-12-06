@@ -16,6 +16,10 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text _rarePointsText;
     [SerializeField] private TMP_Text _finalScoreText;
 
+    [SerializeField] private TMP_Text _acommonPointsText;
+    [SerializeField] private TMP_Text _auncommonPointsText;
+    [SerializeField] private TMP_Text _ararePointsText;
+
     private int _commonPoints;
     private int _uncommonPoints;
     private int _rarePoints;
@@ -37,9 +41,8 @@ public class GameController : MonoBehaviour
         if (_runGame)
         {
             _timeRemaining -= Time.deltaTime;
-
             // Update the game timer text.
-            _timerText.text = _timeRemaining.ToString();
+            _timerText.text = "Time Left: " + Mathf.CeilToInt(_timeRemaining).ToString();
             if (_timeRemaining <= 0)
             {
                 EndGame();
@@ -58,7 +61,7 @@ public class GameController : MonoBehaviour
         _timeRemaining = _maxTimeSeconds;
 
         // Update the game timer text.
-        _timerText.text = _timeRemaining.ToString();
+        _timerText.text = "Time Left: "+_timeRemaining.ToString();
     }
 
     // ------------------------------------------------------------------------
@@ -78,8 +81,11 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
         _gameOverUI.SetActive(true);
 
+        _acommonPointsText.text = _commonPoints.ToString() + " common";
+        _auncommonPointsText.text = _uncommonPoints.ToString() + " uncommon";
+        _ararePointsText.text = _rarePoints.ToString() + " rare";
         int finalScore = _commonPoints + _uncommonPoints * 2 + _rarePoints * 3;
-        _finalScoreText.text = finalScore.ToString();
+        _finalScoreText.text = "Final Score: "+finalScore.ToString();
     }
 
     // ------------------------------------------------------------------------
@@ -144,10 +150,12 @@ public class GameController : MonoBehaviour
     private void UpdatePointsText()
     {
         // Update your points text.
-        /*
-        _commonPointsText.text = _commonPoints.ToString();
-        _uncommonPointsText.text = _uncommonPoints.ToString();
-        _rarePointsText.text = _rarePoints.ToString();
-        */
+      
+        _commonPointsText.text = "Common: "+_commonPoints.ToString();
+        _uncommonPointsText.text = "Uncommon: "+_uncommonPoints.ToString();
+        _rarePointsText.text = "Rare: "+_rarePoints.ToString();
+      
+
+
     }
 }

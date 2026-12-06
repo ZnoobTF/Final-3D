@@ -7,7 +7,10 @@ When I saw that it was a _colliders was an array, everything clicked for me. See
 This helped me realized that "Oh, I needed to use these all along, so my Katamari class's trigger actually work (instead of having one collider on the objects that would just make them fall into the ground if isTrigger was true), and then since there are multiple colliders, I need to foreach to disable all the ones in the array". 
 
 ### Milestone 2
-TODO.
+A problem that occured was that the gekkos were glitching out. The problem was due to my terrain. See, my terrain near the center is extremely bumpy, so the code that 
+calculates to where the gekko should run could not find a spot on the navmesh for it to go. I tried to solve this by changing the value in NavMesh.SamplePosition from 1.0f to 5.0f, since it would change where it detects, but it didn't really work. My thought process from here was to compare to the finished product.
+I went to go and check the professor's finished project, and sure enough, the same bug occurs when you chase the gekko toward the bumpy uneven land. So, I just made my gekkos near flat land, and made the land flatter to minimize this issue. 
+
 
 ## Playtesting Reports
 ### Milestone 1
@@ -19,10 +22,16 @@ Your game meets all the criteria for rubric 1 and it works as intended, so no pr
 
 ### Milestone 2
 #### Report 1
-TODO.
+Hi! Your build seems to be working fine, except for some issues. 
+ I get a little note on the top of the screen "ReferenceError: unityProfiler is not defined", but I don't know if that's relevant on your side or my side. 
+Your music cuts out after a while. (I would assume this is because it isn't looped)
+The NPC gameobject is not deleted after it hits something and is supposed to explode. 
+Additionally, you need to add more obstacles. In Milestone 1, it says to have "multiple different obstacles". 
+
+In regards on how to add an explosion vfx, you should create a ParticleSystem, and add the provided explosion material in the assets (or you could make your own). Then, you should tweak the particlesystem settings to your liking, and add an audiesource to play an explosion sound (that is also provided, or you can make your own). Then you make it a prefab, and attach it to your script componenets on the NPCS. 
 
 #### Report 2
-TODO.
+Hi! Your game seems to work, and meets the criteria. I love how you made it so you need to kick the brick wall to get to the cake (lowkey took me a while to figure that out LOL). Good work!
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
